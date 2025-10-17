@@ -24,10 +24,10 @@
     </div>
 
     <div class="govuk-!-margin-top-8">
-      <%= form_with url: npq_separation_admin_feature_path(@feature), method: :patch, local: true do |f| %>
-        <%= f.govuk_text_field :feature_flag_name,
-                               label: { text: 'Confirm the feature flag name to change the state', tag: 'h2', size: 'm', class: 'govuk-!-margin-bottom-2' },
-                               hint: { text: 'Write the feature name exactly as it appears, including any capitalisation.' } %>
+      <%= form_with model: @feature_flag_form, url: npq_separation_admin_feature_path(@feature), method: :patch do |f| %>
+        <%= f.govuk_error_summary %>
+
+        <%= f.govuk_text_field :feature_flag_name %>
         <%= f.govuk_submit 'Change state' %>
       <% end %>
     </div>
